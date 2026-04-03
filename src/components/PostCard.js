@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { IconStar } from './Icons';
 
 export default function PostCard({ post, featured = false }) {
   if (featured) {
@@ -6,12 +7,24 @@ export default function PostCard({ post, featured = false }) {
       <Link href={`/blog/${post.slug}`} className="post-card featured-card" id={`post-${post.slug}`}>
         <div>
           <div className="post-card-meta">
-            <span className="featured-badge">★ Featured</span>
+            <span className="featured-badge"><IconStar size={12} /> Featured</span>
             <span className="post-category">{post.category}</span>
             <span className="post-date">{formatDate(post.date)}</span>
           </div>
-          <h3>{post.title}</h3>
-          <p className="post-card-excerpt">{post.excerpt}</p>
+          {post.image ? (
+            <div className="post-card-content-row">
+              <img src={post.image} alt="" className="post-card-thumbnail" />
+              <div className="post-card-text">
+                <h3>{post.title}</h3>
+                <p className="post-card-excerpt">{post.excerpt}</p>
+              </div>
+            </div>
+          ) : (
+            <>
+              <h3>{post.title}</h3>
+              <p className="post-card-excerpt">{post.excerpt}</p>
+            </>
+          )}
           <div className="post-card-footer">
             <span className="post-author">By {post.author}</span>
             <span className="post-read-more">
@@ -34,8 +47,20 @@ export default function PostCard({ post, featured = false }) {
         <span className="post-date">{formatDate(post.date)}</span>
         <span className="post-read-time">{post.readTime}</span>
       </div>
-      <h3>{post.title}</h3>
-      <p className="post-card-excerpt">{post.excerpt}</p>
+      {post.image ? (
+        <div className="post-card-content-row">
+          <img src={post.image} alt="" className="post-card-thumbnail" />
+          <div className="post-card-text">
+            <h3>{post.title}</h3>
+            <p className="post-card-excerpt">{post.excerpt}</p>
+          </div>
+        </div>
+      ) : (
+        <>
+          <h3>{post.title}</h3>
+          <p className="post-card-excerpt">{post.excerpt}</p>
+        </>
+      )}
       <div className="post-card-footer">
         <span className="post-author">By {post.author}</span>
         <span className="post-read-more">

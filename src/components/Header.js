@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useState } from 'react';
+import { IconMenu, IconX } from './Icons';
 
 export default function Header() {
   const pathname = usePathname();
@@ -20,8 +21,8 @@ export default function Header() {
       <header className="header" id="main-header">
         <div className="header-inner">
           <Link href="/" className="logo" id="logo-link">
-            <span className="logo-icon">DE</span>
-            <span>Spill The Confession</span>
+            <span className="logo-icon">SI</span>
+            <span>Spill The Insights</span>
           </Link>
 
           <nav className="nav" id="main-nav">
@@ -43,7 +44,7 @@ export default function Header() {
             aria-label="Open menu"
             id="mobile-menu-toggle"
           >
-            ☰
+            <IconMenu size={20} />
           </button>
         </div>
       </header>
@@ -54,7 +55,7 @@ export default function Header() {
           onClick={() => setMobileOpen(false)}
           aria-label="Close menu"
         >
-          ✕
+          <IconX size={20} />
         </button>
         {links.map((link) => (
           <Link

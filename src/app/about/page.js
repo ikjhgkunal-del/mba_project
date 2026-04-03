@@ -1,4 +1,6 @@
 import { teamMembers, siteConfig } from '@/data/posts';
+import { IconTarget, IconFileText, IconBarChart } from '@/components/Icons';
+import TeamPhoto from '@/components/TeamPhoto';
 
 export const metadata = {
   title: 'About Us',
@@ -28,19 +30,8 @@ export default function AboutPage() {
         <div className="team-grid">
           {teamMembers.map((member, idx) => (
             <div key={idx} className="team-card" id={`team-member-${idx + 1}`}>
-              <div className="team-avatar">
-                {member.name
-                  .split(' ')
-                  .map((n) => n[0])
-                  .join('')}
-              </div>
+              <TeamPhoto name={member.name} photo={member.photo} />
               <h3>{member.name}</h3>
-              <p className="team-roll">Roll No: {member.rollNo}</p>
-              <p className="team-role">{member.role}</p>
-              <span className="team-contribution">
-                Contribution: {member.contribution}
-              </span>
-              <p className="team-bio">{member.bio}</p>
             </div>
           ))}
         </div>
@@ -53,7 +44,7 @@ export default function AboutPage() {
         </div>
 
         <div className="strategy-card">
-          <h3>🎯 Objective</h3>
+          <h3><IconTarget size={18} /> Objective</h3>
           <p>
             This website was created as part of our MBA Digital Marketing course
             assignment. The goal is to develop a blog, publish 15 original content
@@ -63,7 +54,7 @@ export default function AboutPage() {
         </div>
 
         <div className="strategy-card">
-          <h3>📝 Content Focus</h3>
+          <h3><IconFileText size={18} /> Content Focus</h3>
           <p>
             Our blog covers the latest trends and strategies in digital marketing,
             including video marketing, AI personalization, social commerce, SEO,
@@ -73,7 +64,7 @@ export default function AboutPage() {
         </div>
 
         <div className="strategy-card">
-          <h3>📊 Methodology</h3>
+          <h3><IconBarChart size={18} /> Methodology</h3>
           <p>
             All content is original research and analysis. We combine industry
             reports, case studies, and academic frameworks to provide well-rounded

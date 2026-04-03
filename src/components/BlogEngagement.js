@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { IconEye, IconHeart, IconAlertTriangle, IconCheck } from './Icons';
 
 export default function BlogEngagement({ slug }) {
   const [engagement, setEngagement] = useState({ views: 0, likes: 0, comments: [] });
@@ -19,28 +20,18 @@ export default function BlogEngagement({ slug }) {
       try {
         const { incrementViews, getEngagement } = await import('@/lib/blogService');
         
-        // Use sessionStorage to ensure we only count 1 view per session
-        // This stops React StrictMode from double-counting in development,
-        // and stops users from artificially inflating views by refreshing.
         try {
           const viewedKey = `viewed_${slug}`;
           if (!sessionStorage.getItem(viewedKey)) {
             await incrementViews(slug);
             sessionStorage.setItem(viewedKey, 'true');
           }
-        } catch (e) {
-          // Fallback if sessionStorage is blocked
-        }
+        } catch (e) {}
         
         try {
           const data = await getEngagement(slug);
           if (!cancelled && data) {
             setEngagement(data);
-            // If we got default data AND no real data, firebase might be down
-            if (data.views === 0 && data.likes === 0 && data.comments.length === 0) {
-              // Could be a new post or firebase is down - we don't know for sure
-              // Don't mark as disconnected just because data is empty
-            }
           }
         } catch (e) {
           if (!cancelled) setFirebaseConnected(false);
@@ -51,7 +42,6 @@ export default function BlogEngagement({ slug }) {
       if (!cancelled) setIsLoading(false);
     }
 
-    // Check localStorage for liked posts
     try {
       const likedPosts = JSON.parse(localStorage.getItem('likedPosts') || '[]');
       if (likedPosts.includes(slug)) {
@@ -94,7 +84,6 @@ export default function BlogEngagement({ slug }) {
       author: commentAuthor.trim() || 'Anonymous'
     };
 
-    // Optimistically update the UI immediately
     setEngagement(prev => ({
       ...prev,
       comments: [...prev.comments, newComment]
@@ -109,7 +98,6 @@ export default function BlogEngagement({ slug }) {
       setCommentSaved(true);
       setTimeout(() => setCommentSaved(false), 3000);
     } catch (e) {
-      // Comment shows in UI even if save fails (optimistic update)
       console.warn('Comment may not have been saved to database');
     }
     
@@ -135,20 +123,26 @@ export default function BlogEngagement({ slug }) {
           marginBottom: '24px',
           fontFamily: 'var(--font-mono)',
           fontSize: '0.75rem',
-          color: 'var(--text-light)'
+          color: 'var(--text-light)',
+          display: 'flex',
+          alignItems: 'flex-start',
+          gap: '8px'
         }}>
-          ⚠️ Database connection issue. Engagement features may be limited. Make sure Cloud Firestore API is enabled in your{' '}
-          <a href="https://console.developers.google.com/apis/api/firestore.googleapis.com/overview?project=mbaproject-53e0b" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)', textDecoration: 'underline' }}>
-            Google Cloud Console
-          </a>
-          , and Firestore rules allow read/write.
+          <IconAlertTriangle size={16} />
+          <span>
+            Database connection issue. Engagement features may be limited. Make sure Cloud Firestore API is enabled in your{' '}
+            <a href="https://console.developers.google.com/apis/api/firestore.googleapis.com/overview?project=mbaproject-53e0b" target="_blank" rel="noopener noreferrer" style={{ color: 'var(--text)', textDecoration: 'underline' }}>
+              Google Cloud Console
+            </a>
+            , and Firestore rules allow read/write.
+          </span>
         </div>
       )}
 
       {/* Views & Likes */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '24px', marginBottom: '40px', paddingBottom: '24px', borderBottom: '1px solid var(--border)' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontFamily: 'var(--font-mono)', fontSize: '0.85rem', color: 'var(--text-light)' }}>
-          <span style={{ fontSize: '1.1rem' }}>👁️</span>
+          <IconEye size={18} />
           <strong style={{ color: 'var(--text)' }}>{engagement.views}</strong> views
         </div>
         <button
@@ -168,10 +162,11 @@ export default function BlogEngagement({ slug }) {
             cursor: hasLiked ? 'default' : 'pointer',
             textTransform: 'uppercase',
             letterSpacing: '0.5px',
-            opacity: hasLiked ? 0.7 : 1
+            opacity: hasLiked ? 0.7 : 1,
+            transition: 'all 0.2s ease'
           }}
         >
-          <span style={{ fontSize: '1rem' }}>{hasLiked ? '❤️' : '🤍'}</span>
+          <IconHeart filled={hasLiked} size={16} />
           <strong>{engagement.likes}</strong> {hasLiked ? 'liked' : 'like'}
         </button>
       </div>
@@ -231,8 +226,8 @@ export default function BlogEngagement({ slug }) {
               {isSubmittingComment ? 'Posting...' : 'Post Comment'}
             </button>
             {commentSaved && (
-              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#22c55e' }}>
-                ✓ Comment saved
+              <span style={{ fontFamily: 'var(--font-mono)', fontSize: '0.75rem', color: '#22c55e', display: 'flex', alignItems: 'center', gap: '4px' }}>
+                <IconCheck size={14} /> Comment saved
               </span>
             )}
           </div>
@@ -264,7 +259,14 @@ export default function BlogEngagement({ slug }) {
                   fontSize: '0.7rem',
                   color: 'var(--text-lighter)'
                 }}>
-                  {new Date(comment.date).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}
+                  {new Date(comment.date).toLocaleString('en-IN', {
+                    day: 'numeric',
+                    month: 'short',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                    hour12: true
+                  })}
                 </span>
               </div>
               <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: '1.7', color: 'var(--text-light)' }}>

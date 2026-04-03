@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import PostCard from '@/components/PostCard';
-import { posts as staticPosts, getFeaturedPosts, getRecentPosts, siteConfig } from '@/data/posts';
+import { posts as staticPosts, siteConfig } from '@/data/posts';
 import { getDynamicPosts } from '@/lib/blogService';
 
 // Force dynamic rendering since we are fetching from Firestore
@@ -14,8 +14,8 @@ export default async function HomePage() {
   const featured = allPosts.filter(p => p.featured);
   const recent = [...allPosts].sort((a, b) => new Date(b.date) - new Date(a.date)).slice(0, 6);
   
-  // Try to use fallback if featured are empty from static
-  const displayFeatured = featured.length > 0 ? featured : staticPosts.slice(0, 2);
+  // Use featured if available, otherwise show recent posts
+  const displayFeatured = featured.length > 0 ? featured : recent.slice(0, 2);
 
   return (
     <>
@@ -66,44 +66,48 @@ export default async function HomePage() {
       </div>
 
       {/* Featured Posts */}
-      <section className="section" id="featured-section">
-        <div className="section-header">
-          <div className="section-label">Featured</div>
-          <h2 className="section-title">Editor&apos;s Picks</h2>
-          <p className="section-description">
-            Our most impactful stories on digital marketing, technology, and business innovation.
-          </p>
-        </div>
-        <div className="posts-grid">
-          {displayFeatured.slice(0, 1).map((post) => (
-            <PostCard key={post.id || post.slug} post={post} featured />
-          ))}
-          {displayFeatured.slice(1, 3).map((post) => (
-            <PostCard key={post.id || post.slug} post={post} />
-          ))}
-        </div>
-      </section>
+      {displayFeatured.length > 0 && (
+        <section className="section" id="featured-section">
+          <div className="section-header">
+            <div className="section-label">Featured</div>
+            <h2 className="section-title">Editor&apos;s Picks</h2>
+            <p className="section-description">
+              Our most impactful stories on digital marketing, technology, and business innovation.
+            </p>
+          </div>
+          <div className="posts-grid">
+            {displayFeatured.slice(0, 1).map((post) => (
+              <PostCard key={post.id || post.slug} post={post} featured />
+            ))}
+            {displayFeatured.slice(1, 3).map((post) => (
+              <PostCard key={post.id || post.slug} post={post} />
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Recent Posts */}
-      <section className="section" id="recent-section">
-        <div className="section-header">
-          <div className="section-label">Latest</div>
-          <h2 className="section-title">Recent Stories</h2>
-          <p className="section-description">
-            Stay up to date with the latest insights and analysis from our team.
-          </p>
-        </div>
-        <div className="posts-grid">
-          {recent.map((post) => (
-            <PostCard key={post.id || post.slug} post={post} />
-          ))}
-        </div>
-        <div style={{ textAlign: 'center', marginTop: '48px' }}>
-          <Link href="/blog" className="btn btn-secondary" id="view-all-posts">
-            View All {allPosts.length} Stories →
-          </Link>
-        </div>
-      </section>
+      {recent.length > 0 && (
+        <section className="section" id="recent-section">
+          <div className="section-header">
+            <div className="section-label">Latest</div>
+            <h2 className="section-title">Recent Stories</h2>
+            <p className="section-description">
+              Stay up to date with the latest insights and analysis from our team.
+            </p>
+          </div>
+          <div className="posts-grid">
+            {recent.map((post) => (
+              <PostCard key={post.id || post.slug} post={post} />
+            ))}
+          </div>
+          <div style={{ textAlign: 'center', marginTop: '48px' }}>
+            <Link href="/blog" className="btn btn-secondary" id="view-all-posts">
+              View All {allPosts.length} Stories →
+            </Link>
+          </div>
+        </section>
+      )}
 
       {/* Newsletter */}
       <section className="section" style={{ paddingTop: 0 }}>

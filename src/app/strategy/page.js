@@ -1,3 +1,5 @@
+import { IconCalendar, IconMegaphone, IconRefresh, IconBarChart } from '@/components/Icons';
+
 export const metadata = {
   title: 'Promotion Strategy',
   description: 'Our digital marketing promotion strategy — platforms used, logic, and rationale for maximum traffic generation.',
@@ -96,7 +98,7 @@ export default function StrategyPage() {
         </div>
 
         <div className="strategy-card">
-          <h3>📅 Phase 1: Content Publication (March 16–28, 2026)</h3>
+          <h3><IconCalendar size={18} /> Phase 1: Content Publication (March 16–28, 2026)</h3>
           <p>
             Publish all 15 stories on the blog with SEO-optimized titles, meta descriptions,
             and structured content. Each post is published with a specific date after March 15,
@@ -107,7 +109,7 @@ export default function StrategyPage() {
         </div>
 
         <div className="strategy-card">
-          <h3>📢 Phase 2: Initial Promotion (March 18–31, 2026)</h3>
+          <h3><IconMegaphone size={18} /> Phase 2: Initial Promotion (March 18–31, 2026)</h3>
           <p>
             Each published article is promoted across all platforms within 24-48 hours of
             publication. LinkedIn posts feature key insights with article links. Instagram
@@ -118,7 +120,7 @@ export default function StrategyPage() {
         </div>
 
         <div className="strategy-card">
-          <h3>🔄 Phase 3: Sustained Engagement (April 2026)</h3>
+          <h3><IconRefresh size={18} /> Phase 3: Sustained Engagement (April 2026)</h3>
           <p>
             Continue sharing content through cross-referencing articles, creating themed
             content bundles (e.g., "The Complete Guide to Digital Marketing in 2026"),
@@ -128,7 +130,7 @@ export default function StrategyPage() {
         </div>
 
         <div className="strategy-card">
-          <h3>📊 Phase 4: Analytics & Reporting</h3>
+          <h3><IconBarChart size={18} /> Phase 4: Analytics &amp; Reporting</h3>
           <p>
             Track traffic sources, page views, session duration, bounce rates, and
             user demographics using Google Analytics 4 integrated with our website.

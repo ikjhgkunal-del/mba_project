@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { posts, getPostBySlug } from '@/data/posts';
 import { getDynamicPosts } from '@/lib/blogService';
 import BlogEngagement from '@/components/BlogEngagement';
+import { IconUser, IconCalendar, IconClock, IconArrowLeft } from '@/components/Icons';
 
 export const dynamic = 'force-dynamic';
 
@@ -49,27 +50,34 @@ export default async function BlogPostPage({ params }) {
     <article className="article-page" id={`article-${post.slug}`}>
       <div className="article-header">
         <Link href="/blog" className="article-back" id="back-to-blog">
-          ← Back to all stories
+          <IconArrowLeft size={14} /> Back to all stories
         </Link>
         <span className="post-category">{post.category}</span>
         <h1>{post.title}</h1>
         <div className="article-meta">
           <div className="article-meta-item">
-            <span className="article-meta-icon">✍</span>
+            <span className="article-meta-icon"><IconUser size={14} /></span>
             <span>{post.author}</span>
           </div>
           <div className="article-meta-item">
-            <span className="article-meta-icon">📅</span>
+            <span className="article-meta-icon"><IconCalendar size={14} /></span>
             <span>{formatDate(post.date || post.createdAt)}</span>
           </div>
           <div className="article-meta-item">
-            <span className="article-meta-icon">⏱</span>
+            <span className="article-meta-icon"><IconClock size={14} /></span>
             <span>{post.readTime || '5 min read'}</span>
           </div>
         </div>
       </div>
 
       <div className="article-content">
+        {post.image && (
+          <img
+            src={post.image}
+            alt={post.title}
+            className="article-image"
+          />
+        )}
         {paragraphs.map((para, idx) => (
           <p key={idx}>{para}</p>
         ))}
