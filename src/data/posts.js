@@ -9,23 +9,23 @@ export const siteConfig = {
 export const teamMembers = [
   {
     name: "Shweta kushwaha",
-    photo: "/team/member1.jpg",
+    photo: "/team/shweta.jpg",
   },
   {
     name: "Ajay Adhikari",
-    photo: "/team/member2.jpg",
+    photo: "/team/ajay.jpg",
   },
   {
     name: "Pridhi Taxali",
-    photo: "/team/member3.jpg",
+    photo: "/team/pridhi.jpg",
   },
   {
     name: "Ashutosh Singh",
-    photo: "/team/member4.jpg",
+    photo: "/team/ashutosh.jpg",
   },
   {
     name: "Simran Pawar",
-    photo: "/team/member5.jpg",
+    photo: "/team/simran.jpg",
   },
 ];
 

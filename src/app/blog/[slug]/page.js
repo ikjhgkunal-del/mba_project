@@ -44,7 +44,8 @@ export default async function BlogPostPage({ params }) {
     notFound();
   }
 
-  const paragraphs = post.content.split('\n\n').filter((p) => p.trim());
+  const isHtmlContent = /<[a-z][\s\S]*>/i.test(post.content);
+  const paragraphs = isHtmlContent ? [] : post.content.split('\n\n').filter((p) => p.trim());
 
   return (
     <article className="article-page" id={`article-${post.slug}`}>
@@ -78,9 +79,13 @@ export default async function BlogPostPage({ params }) {
             className="article-image"
           />
         )}
-        {paragraphs.map((para, idx) => (
-          <p key={idx}>{para}</p>
-        ))}
+        {isHtmlContent ? (
+          <div className="rich-content" dangerouslySetInnerHTML={{ __html: post.content }} />
+        ) : (
+          paragraphs.map((para, idx) => (
+            <p key={idx}>{para}</p>
+          ))
+        )}
       </div>
 
       <BlogEngagement slug={post.slug} />

@@ -1,9 +1,10 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, lazy, Suspense } from 'react';
 import { useRouter } from 'next/navigation';
 import { createPost } from '@/lib/blogService';
 import { IconUpload } from '@/components/Icons';
+import RichTextEditor from '@/components/RichTextEditor';
 
 export default function NewBlogPost() {
   const router = useRouter();
@@ -313,13 +314,10 @@ export default function NewBlogPost() {
 
           <div>
             <label style={labelStyle}>Content *</label>
-            <textarea 
-              name="content"
+            <RichTextEditor
               value={formData.content}
-              onChange={handleChange}
-              placeholder="Write your full blog post content here. Separate paragraphs with blank lines..."
-              style={{ ...inputStyle, minHeight: '300px', resize: 'vertical', lineHeight: '1.8' }}
-              required
+              onChange={(html) => setFormData(prev => ({ ...prev, content: html }))}
+              placeholder="Write your full blog post content here. Use the toolbar above to format your text..."
             />
           </div>
           
